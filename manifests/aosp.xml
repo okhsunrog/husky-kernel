@@ -8,7 +8,7 @@
     <linkfile src="build_test.sh" dest="build/build_test.sh" />
     <linkfile src="config.sh" dest="build/config.sh" />
   </project>
-  <project name="kernel/common" path="common" revision="8d0115b07367882bf893cf0dbb9d5e7e916d5680" upstream="android14-6.1-2026-06" dest-branch="android14-6.1-2026-06" />
+  <project name="kernel/common" path="common" revision="685790ab53822e10ec102b00fb9dfa6eca7658b7" upstream="android14-6.1-2026-06" dest-branch="android14-6.1-2026-06" />
   <project name="kernel/common-modules/virtual-device" path="common-modules/virtual-device" revision="529e4edbd01fb9d7c8ace1d006e0976145dcd728" upstream="android14-6.1" dest-branch="android14-6.1" />
   <project name="kernel/common-modules/wonder" path="common-modules/wonder" revision="00da481edf6694757fac6db43b8306b26d24042f" upstream="android14-6.1" dest-branch="android14-6.1" />
   <project name="kernel/configs" revision="bd79f38685cf939ab836dd8ddd2e01506ccff47a" upstream="main" dest-branch="main" path="kernel/configs" />
