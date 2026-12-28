@@ -3,3 +3,4 @@
 # Paths are relative to this directory; patch format is git-style (-p1).
 # Local patches must apply without fuzz. Empty lines and comments are allowed.
 10_zeromount-readdir.patch
+20_ipv4-reroute-uid.patch

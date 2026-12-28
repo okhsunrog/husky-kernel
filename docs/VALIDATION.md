@@ -98,3 +98,32 @@ The original pre-migration boot image remains locally at
 `dist/backup-20260914T190950Z/boot-before.img`, SHA-256
 `19705286447a1e61d5ecd2f536754d6256b5dddc37284029108286a1a9a996e2`.
 Backups contain private module/configuration state and must not be published.
+
+## IPv4 UID regression · ARM64 QEMU · 2026-12-28
+
+Booted the previous and patched kernel Images in separate guests without
+external networking. The [route test](../tests/ipv4-reroute-uid.sh) failed
+on the previous Image with cumulative app0/root0 counts of 1/1 after the
+OUTPUT mark. The patched Image produced 2/0, then 2/1 with the UID 0 control.
+The built-in VPNHide driver registered as backend 0x4. No runtime policy was
+loaded. This test did not involve a physical phone.
+
+The patched 6.1.172 build ID was `d11b4474d9baf4050f5a7a20da41817dd9cb4e0b`.
+Module.symvers was byte-identical to the previous B2 build.
+
+## Pixel 8 Pro · hardware validation · 2026-12-28
+
+The previous kernel reproduced the IPv4 failure on Android 17
+`CP4A.261205.008.B2`. The patched image passed a trial boot and two boots
+from the active partition. The running GNU build ID matched the tested build
+above. BootControl marked the slot successful.
+
+- Partition checked by readback — `boot_a`
+- SHA-256 — `09c9e90d22c5587f1a29693bb47ec444bfe2dffa8630b8d006d3e6f289d765f4`
+- IPv4 — 5/5 runs in isolated network namespaces. The Android adaptation used
+  system iptables in legacy mode and BusyBox setuidgid. Packet counters progressed
+  from 1/0 to 2/0 to 2/1, including the UID 0 control.
+- VPN Hide Core `317ed7be` — Auto selected Builtin (0x4). Eight fresh
+  self-tests with filesystem checks enabled passed 22/22 each.
+- SELinux remained enforcing. The routing test used dummy interfaces only.
+  These checks do not establish long-term stability or external VPN behavior.

@@ -33,3 +33,22 @@ The output is retained in `build/patch-report.json`, including failed steps.
 rejected for exporting protected symbols. `CONFIG_MODVERSIONS` remains enabled;
 matching a cosmetic `uname` suffix is not a replacement for KMI/symbol-CRC
 compatibility. The release gate checks the final configuration.
+
+## IPv4 rerouting by socket UID
+
+The local patch initializes `flowi4_uid` with `sock_net_uid(net, sk)`
+in `ip_route_me_harder()` before the new lookup. This matches the IPv6
+path. Without it a second lookup can use UID 0 for traffic from a
+non-root socket. With no full socket, the helper supplies UID 0 in the
+network namespace's user namespace.
+
+Run `sh tests/ipv4-reroute-uid.sh` as root in a disposable guest booted
+with the target Image. It uses a new network namespace and needs iproute2,
+iptables-legacy, unshare, setpriv and iputils ping. These GKI builds have
+IP_NF_MANGLE but no NF_TABLES. An OUTPUT mark change exercises the same
+IPv4 rerouting function as a route-type nftables chain.
+
+Dummy links never reply. Read POSTROUTING packet counts in order
+`app0/root0`. Expect 1/0 for UID 1000, 2/0 after marking a second UID 1000
+packet, then 2/1 after a marked UID 0 control. A regression sends the
+second packet through root0 and produces 1/1.
